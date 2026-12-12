@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $cols = ($cols) ? $cols : 10;
 $rows = ($rows) ? $rows : 10;
-$color = ($color) ? $color : '#ffff00';
+$color = ($color) ? $color : '#F0FFF6';
 ?>
 <form action="<?=$_SERVER['REQUEST_URI']?>" method="POST">
   <label>Количество колонок: </label>
