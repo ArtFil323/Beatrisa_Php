@@ -29,7 +29,7 @@ declare(strict_types=1);
 	Е
 	Т
 	*/
-	$var = 'ПРИВЕТ';
+	$var = 'ПРИВЕТ_МИР';
 	$len = mb_strlen($var, 'UTF-8');
 	$i = 0;
 	while ($i < $len) {
