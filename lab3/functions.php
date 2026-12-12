@@ -12,7 +12,7 @@ $totalFuncs = 0;
 	<title>Функции PHP</title>
 	<style>
 		body {
-			background-color: #fff0f5;
+			background-color: #F0FFF6;
 		}
 	</style>
 </head>
