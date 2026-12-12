@@ -1,14 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Отрисовывает таблицу умножения
- *
- * @param int $cols Количество столбцов (по умолчанию 10)
- * @param int $rows Количество строк (по умолчанию 10)
- * @param string $color Цвет заголовков строк и столбцов (по умолчанию '#ffff00')
- * @return int Число вызовов функции
- */
 function getTable(int $cols = 10, int $rows = 10, string $color = '#ffff00'): int
 {
 	static $count = 0;
@@ -32,13 +24,6 @@ function getTable(int $cols = 10, int $rows = 10, string $color = '#ffff00'): in
 	return $count;
 }
 
-/**
- * Отрисовывает навигационное меню
- *
- * @param array<int, array{link: string, href: string}> $menu Массив пунктов меню
- * @param bool $vertical Флаг вертикальной ориентации
- * @return void
- */
 function getMenu(array $menu, bool $vertical = true): void
 {
 	$class = $vertical ? 'menu' : 'menu horizontal';
