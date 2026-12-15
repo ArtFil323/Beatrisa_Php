@@ -21,7 +21,7 @@ function getMenu(array $menu, bool $vertical = true): void
 }
 
 $leftMenu = [
-	['link' => 'Домой', 'href' => 'index.php'],
+	['link' => 'Домой', 'href' => '../index.php'],
 	['link' => 'О нас', 'href' => 'about.php'],
 	['link' => 'Контакты', 'href' => 'contact.php'],
 	['link' => 'Таблица умножения', 'href' => 'table.php'],
