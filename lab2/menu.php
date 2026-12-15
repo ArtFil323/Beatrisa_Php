@@ -13,7 +13,7 @@ declare(strict_types=1);
 	- Значением элемента с ключём 'href' будет имя файла, на который указывает ссылка: index.php, about.php, contact.php, table.php, calc.php
 */
 $leftMenu = [
-	['link' => 'Домой', 'href' => 'index.php'],
+	['link' => 'Домой', 'href' => '../index.php'],
 	['link' => 'О нас', 'href' => 'about.php'],
 	['link' => 'Контакты', 'href' => 'contact.php'],
 	['link' => 'Таблица умножения', 'href' => 'table.php'],
