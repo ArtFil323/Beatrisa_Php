@@ -44,6 +44,13 @@ $constantsByCategory = get_defined_constants(true);
 			. "\n";
 	}
 	?></pre>
+<?php
+$totalConstants = 0;
+foreach ($constantsByCategory as $constants) {
+    $totalConstants += count($constants);
+}
+echo '<h2>Всего констант: ' . $totalConstants . '</h2>';
+?>
 <?php endforeach; ?>
 </body>
 </html>
