@@ -75,7 +75,7 @@ declare(strict_types=1);
 
 	<h2>Лабораторная работа №8</h2>
 	<ul>
-		<li><a href="lab8/gbook.php">gbook.php</a></li>
+		<li><a href="lab8/index.php">gbook.php</a></li>
 	</ul>
 </body>
 </html>
