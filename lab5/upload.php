@@ -1,63 +1,62 @@
 <?php
 declare(strict_types=1);
-
-$result = null;
-$error = null;
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $num1 = filter_input(INPUT_POST, 'num1', FILTER_VALIDATE_FLOAT);
-    $num2 = filter_input(INPUT_POST, 'num2', FILTER_VALIDATE_FLOAT);
-    $operator = $_POST['operator'] ?? '';
-
-    if ($num1 === false || $num1 === null || $num2 === false || $num2 === null) {
-        $error = 'Введите корректные числа.';
-    } elseif (!in_array($operator, ['+', '-', '*', '/'], true)) {
-        $error = 'Неизвестный оператор.';
-    } else {
-        switch ($operator) {
-            case '+':
-                $result = $num1 + $num2;
-                break;
-            case '-':
-                $result = $num1 - $num2;
-                break;
-            case '*':
-                $result = $num1 * $num2;
-                break;
-            case '/':
-                if ($num2 == 0) {
-                    $error = 'На ноль делить нельзя.';
-                } else {
-                    $result = $num1 / $num2;
-                }
-                break;
-        }
-    }
-}
-
-if ($error !== null) {
-    echo '<p>' . htmlspecialchars($error) . '</p>';
-} elseif ($result !== null) {
-    echo '<p>' . htmlspecialchars("{$num1} {$operator} {$num2} = {$result}") . '</p>';
-}
 ?>
 
-<form action="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>" method="post">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка файла на сервер</title>
+</head>
+<body>
+    <div>
+        <?php
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fupload'])) {
+            $file = $_FILES['fupload'];
 
-    <p><label for="num1">Число 1</label><br>
-    <input type="number" step="any" name="num1" id="num1" required></p>
+            $mimeType = 'Не определён';
 
-    <p><label for="operator">Оператор</label><br>
-    <select name="operator" id="operator">
-        <option value="+" selected>+</option>
-        <option value="-">-</option>
-        <option value="*">*</option>
-        <option value="/">/</option>
-    </select></p>
+            if ($file['error'] === UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name'])) {
+                $mimeType = mime_content_type($file['tmp_name']) ?: 'Не определён';
+            }
 
-    <p><label for="num2">Число 2</label><br>
-    <input type="number" step="any" name="num2" id="num2" required></p>
+            echo '<p>Имя файла: ' . htmlspecialchars($file['name']) . '</p>';
+            echo '<p>Размер: ' . (int)$file['size'] . ' байт</p>';
+            echo '<p>Временное имя: ' . htmlspecialchars($file['tmp_name']) . '</p>';
+            echo '<p>Тип: ' . htmlspecialchars($mimeType) . '</p>';
+            echo '<p>Код ошибки: ' . (int)$file['error'] . '</p>';
 
-    <button type="submit">Считать!</button>
+            if ($file['error'] === UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name'])) {
+                if ($mimeType === 'image/jpeg') {
+                    $hash = hash_file('sha256', $file['tmp_name']);
 
-</form>
+                    if ($hash !== false) {
+                        $destination = __DIR__ . '/upload/' . $hash . '.jpg';
+
+                        if (move_uploaded_file($file['tmp_name'], $destination)) {
+                            echo '<p>Файл успешно загружен!</p>';
+                        } else {
+                            echo '<p>Не удалось сохранить файл.</p>';
+                        }
+                    }
+                } else {
+                    echo '<p>Разрешена загрузка только JPEG-изображений.</p>';
+                }
+            } else {
+                echo '<p>Ошибка загрузки файла.</p>';
+            }
+        }
+        ?>
+    </div>
+
+    <form enctype="multipart/form-data"
+          action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post">
+        <p>
+            <input type="hidden" name="MAX_FILE_SIZE" value="10485760">
+            <input type="file" name="fupload"><br>
+            <button type="submit">Загрузить</button>
+        </p>
+    </form>
+</body>
+</html>
